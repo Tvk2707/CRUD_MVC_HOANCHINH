@@ -14,7 +14,7 @@ import java.util.List;
         "/students/new",
         "/students/insert",
         "/students/delete",
-        "/students/edit",
+         "/students/edit",
         "/students/update"
 })
 public class StudentServlet extends HttpServlet {
