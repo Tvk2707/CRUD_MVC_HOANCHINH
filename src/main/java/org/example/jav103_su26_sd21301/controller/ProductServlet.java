@@ -5,7 +5,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.example.jav103_su26_sd21301.entity.Category;
 import org.example.jav103_su26_sd21301.entity.Product;
+import org.example.jav103_su26_sd21301.service.CategoryService;
 import org.example.jav103_su26_sd21301.service.ProductService;
 
 import java.io.IOException;
@@ -21,7 +23,8 @@ import java.util.List;
 })
 public class ProductServlet extends HttpServlet {
 
-    private final ProductService service = new ProductService();
+    private final ProductService productService = new ProductService();
+    private final CategoryService categoryService = new CategoryService();
     private String path;
 
     @Override
@@ -45,8 +48,10 @@ public class ProductServlet extends HttpServlet {
 
     private void editProduct(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         Long id = Long.parseLong(request.getParameter("id"));
-        Product product = service.getProductById(id);
+        Product product = productService.getProductById(id);
+        List<Category> categories = categoryService.getCategories();
         request.setAttribute("product", product);
+        request.setAttribute("categories", categories);
         request.getRequestDispatcher("/views/updateProductForm.jsp").forward(request, response);
     }
 
@@ -56,27 +61,33 @@ public class ProductServlet extends HttpServlet {
         if (product.getName() == null || product.getName().trim().isEmpty()) {
             request.setAttribute("errorMessage", "Name is required!");
             request.setAttribute("product", product);
-            request.getRequestDispatcher("/views/addProductForm.jsp").forward(request, response);
+            showNewForm(request, response);
             return;
         }
 
-        service.addProduct(product);
+        productService.addProduct(product);
         response.sendRedirect(request.getContextPath() + "/products");
     }
 
     private Product getProductFromForm(HttpServletRequest request) {
-        Long id = Long.parseLong(request.getParameter("id"));
+        String idParam = request.getParameter("id");
+        Long id = (idParam == null || idParam.isEmpty()) ? null : Long.parseLong(idParam);
         String name = request.getParameter("name");
         Double price = Double.parseDouble(request.getParameter("price"));
-        return new Product(id, name, price);
+        long categoryId = Long.parseLong(request.getParameter("categoryId"));
+
+        Category category = categoryService.getCategoryById(categoryId);
+        return new Product(id, name, price, category);
     }
 
     private void showNewForm(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        List<Category> categories = categoryService.getCategories();
+        request.setAttribute("categories", categories);
         request.getRequestDispatcher("/views/addProductForm.jsp").forward(request, response);
     }
 
     private void listProducts(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Product> products = service.getProducts();
+        List<Product> products = productService.getProducts();
         request.setAttribute("products", products);
         request.getRequestDispatcher("/views/ProductList.jsp").forward(request, response);
     }
@@ -94,15 +105,21 @@ public class ProductServlet extends HttpServlet {
         }
     }
 
-    private void updateProduct(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    private void updateProduct(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
         Product product = getProductFromForm(request);
-        service.updateProduct(product);
+        if (product.getName() == null || product.getName().trim().isEmpty()) {
+            request.setAttribute("errorMessage", "Name is required!");
+            request.setAttribute("product", product);
+            editProduct(request, response);
+            return;
+        }
+        productService.updateProduct(product);
         response.sendRedirect(request.getContextPath() + "/products");
     }
 
     private void deleteProduct(HttpServletRequest request, HttpServletResponse response) throws IOException {
         long id = Long.parseLong(request.getParameter("id"));
-        service.deleteProduct(id);
+        productService.deleteProduct(id);
         response.sendRedirect(request.getContextPath() + "/products");
     }
 }

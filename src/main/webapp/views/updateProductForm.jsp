@@ -21,6 +21,18 @@
             <td><input type="text" name="price" value="${product.price}"/></td>
         </tr>
         <tr>
+            <td><label>Category</label></td>
+            <td>
+                <select name="categoryId">
+                    <c:forEach items="${categories}" var="c">
+                        <option value="${c.id}" ${c.id == product.category.id ? 'selected' : ''}>
+                            ${c.name}
+                        </option>
+                    </c:forEach>
+                </select>
+            </td>
+        </tr>
+        <tr>
             <td><label></label></td>
             <td><input type="submit" value="Save"/></td>
         </tr>
