@@ -13,9 +13,9 @@
             <!-- database connection -->
             <property name="jakarta.persistence.jdbc.driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
             <property name="jakarta.persistence.jdbc.url"
-                      value="jdbc:sqlserver://localhost:1433;DatabaseName=jav103_su26_sd21301;encrypt=true;trustServerCertificate=true;loginTimeout=30;"/>
+                      value="jdbc:sqlserver://localhost:1433;DatabaseName=mvc_crud_v1;encrypt=true;trustServerCertificate=true;loginTimeout=30;"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
-            <property name="jakarta.persistence.jdbc.password" value="123456"/>
+            <property name="jakarta.persistence.jdbc.password" value="123"/>
 
             <!-- Hibernate-specific property to enable autocommit -->
             <property name="hibernate.connection.autocommit" value="true"/>

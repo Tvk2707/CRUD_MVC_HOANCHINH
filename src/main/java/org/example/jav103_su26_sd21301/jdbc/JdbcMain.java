@@ -9,7 +9,7 @@ public class JdbcMain {
 
     public static void main(String[] args) {
 
-        DatabaseConnectionManager dcm = new DatabaseConnectionManager("jav103_su26_sd21301", "sa", "123456");
+        DatabaseConnectionManager dcm = new DatabaseConnectionManager("mvc_crud_v1", "sa", "123");
 
         //test connection
         //try (Connection connection = dcm.getConnection()) {
